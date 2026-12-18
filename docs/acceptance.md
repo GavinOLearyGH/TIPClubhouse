@@ -8,3 +8,6 @@ B5/B11: full contrast, assistive technology and real device/network measurements
 B9/B12: no form, server posting, loading or saved state; offline navigation requires connectivity. No data captured.
 C1–C9: external independent products, no gameplay/instruction changes. C10: no identity, telemetry, backend or cross-app data.
 D1–D4: preview requested; production not approved. GitHub Pages settings must be enabled by repository owner. Confirm target preview HTTP links, layout and install behavior on devices before any production rollout.
+
+## V0.1.1 update
+Community shortcuts are disabled by a local feature flag. The registry remains unchanged; existing TGN and Events destinations remain independently accessible. Browser test asserts no community cards or menu entries.

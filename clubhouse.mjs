@@ -1,10 +1,14 @@
 import {mountProductHeader} from "./vendor/tipcore-0.1.3/components/product-menu/product-menu.mjs";
-import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl} from "./config/clubhouse-registry.mjs";
+import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs";
 import {productLink} from "./components/product-row.mjs";
 import {icon} from "./components/icons.mjs";
 import {mountNavigation} from "./core/navigation.mjs";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});
-for(const id of ["tgn","special-events"])document.getElementById("community").append(productLink(productById(id),true));
+if(SHOW_COMMUNITY_SHORTCUTS){
+ const community=document.createElement("div");community.id="community";community.className="community";community.setAttribute("aria-label","News and events");
+ for(const id of ["tgn","special-events"])community.append(productLink(productById(id),true));
+ document.getElementById("products").before(community);
+}
 for(const pillar of pillars){
  const section=document.createElement("section");section.id=pillar.id;section.className="pillar";
  section.setAttribute("aria-labelledby",pillar.id+"-title");
