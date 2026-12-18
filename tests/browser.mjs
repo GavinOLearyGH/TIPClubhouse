@@ -18,7 +18,7 @@ try{
   await page.keyboard.press("Escape");assert.equal(await page.locator(".tip-app-header__menu").getAttribute("aria-expanded"),"false");
   assert.equal(await page.locator(".tip-app-header__menu").evaluate(e=>document.activeElement===e),true);
   for(const id of ["games","studio","tipos","home"]){await page.locator('[data-section="'+id+'"]').click();assert.equal(await page.locator(".bottom-nav [aria-current]").count(),1);assert.equal(await page.locator(".bottom-nav [aria-current]").getAttribute("data-section"),id);}
-  await page.locator('[data-section="tipos"]').click();await page.locator("footer").scrollIntoViewIfNeeded();
+  await page.locator('[data-section="tipos"]').click();await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(50);
   const footer=await page.locator("footer").boundingBox(), nav=await page.locator(".bottom-nav").boundingBox();assert.ok(footer.y+footer.height<=nav.y+1);
   await page.addStyleTag({content:"html{font-size:200%}"});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);console.log(width+"x"+height+" passed");await page.close();
