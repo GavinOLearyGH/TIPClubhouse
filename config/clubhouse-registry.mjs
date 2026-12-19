@@ -1,6 +1,6 @@
-import {registry} from "../vendor/tipcore-0.1.3/registry/products.generated.mjs";
-import {registryForHost,PREVIEW_HOST} from "../vendor/tipcore-0.1.3/registry/preview-routing.mjs";
-import {destination,validateRegistry} from "../vendor/tipcore-0.1.3/registry/registry.mjs";
+import {registry} from "../vendor/tipcore-0.1.5/registry/products.generated.mjs";
+import {registryForHost,PREVIEW_HOST} from "../vendor/tipcore-0.1.5/registry/preview-routing.mjs";
+import {destination,validateRegistry} from "../vendor/tipcore-0.1.5/registry/registry.mjs";
 export const VERSION="0.1.2";
 // Temporarily suppress the two community shortcuts; registry remains intact.
 export const SHOW_COMMUNITY_SHORTCUTS=false;
