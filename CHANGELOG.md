@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- Remove redundant bottom navigation, scroll tracking and reserved navigation spacing. Preserve the header, all seven launchers, footer website link, focus management, hidden community shortcuts and My TIP foundation.
+
 ## 0.1.1 — 2026-12-18
 - Temporarily hide TIP Golf News and Special Events from Clubhouse; retain registry and routing for future reactivation.
 

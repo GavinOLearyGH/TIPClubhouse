@@ -2,7 +2,6 @@ import {mountProductHeader} from "./vendor/tipcore-0.1.3/components/product-menu
 import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs";
 import {productLink} from "./components/product-row.mjs";
 import {icon} from "./components/icons.mjs";
-import {mountNavigation} from "./core/navigation.mjs";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});
 if(SHOW_COMMUNITY_SHORTCUTS){
  const community=document.createElement("div");community.id="community";community.className="community";community.setAttribute("aria-label","News and events");
@@ -19,5 +18,4 @@ for(const pillar of pillars){
  document.getElementById("products").append(section);
 }
 const website=document.getElementById("website");website.href=websiteUrl;website.insertAdjacentHTML("beforeend",icon("external"));
-const nav=mountNavigation(document.getElementById("bottom-nav"),()=>header.close());
-header.header.querySelector(".tip-app-header__identity").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();header.close();history.replaceState(null,"","#home");window.scrollTo(0,0);nav.selectHome()});
+header.header.querySelector(".tip-app-header__identity").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();header.close();history.replaceState(null,"","#home");window.scrollTo(0,0)});

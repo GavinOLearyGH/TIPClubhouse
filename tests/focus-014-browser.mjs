@@ -33,6 +33,7 @@ for(const [engineName,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    if(c.id==='TIPDaily'&&!touch){await page.locator('iframe#tipdaily-preview-frame').waitFor();screen=page.frameLocator('#tipdaily-preview-frame');}
    const opener=screen.getByRole('button',{name:'Explore TIP products'}), menu=screen.getByRole('navigation',{name:'TIP products'});
    await opener.waitFor({state:'visible'});
+   assert.equal(await screen.locator('#bottom-nav,.bottom-nav').count(),0,'Clubhouse has no redundant bottom navigation');
    assert.equal(await screen.locator('html').getAttribute('data-tip-focus'),'0.1.4');
    const sheet=await screen.locator('html').evaluate((html)=>[...html.ownerDocument.styleSheets].some(s=>s.href?.includes('/tipcore-0.1.4/design/focus.css')));
    assert.equal(sheet,true,c.id+' shared CSS');

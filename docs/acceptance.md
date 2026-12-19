@@ -11,3 +11,6 @@ D1–D4: preview requested; production not approved. GitHub Pages settings must 
 
 ## V0.1.1 update
 Community shortcuts are disabled by a local feature flag. The registry remains unchanged; existing TGN and Events destinations remain independently accessible. Browser test asserts no community cards or menu entries.
+
+## V0.1.2 update
+The bottom menu and associated scroll tracking are removed. Browser tests verify that no bottom menu exists, normal bottom spacing is retained, seven launcher URLs and website link remain correct, the universal menu and focus work, and the footer is reachable at all eight viewport sizes. TIPCore 0.1.4 focus management and My TIP contract remain unchanged.
