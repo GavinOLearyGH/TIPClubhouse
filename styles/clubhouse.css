@@ -39,3 +39,15 @@ footer{text-align:center;display:grid;justify-items:center;gap:2px}
 @media(hover:hover){.product-row:hover,.community-card:hover{border-color:var(--tip-action-primary)}.website:hover{text-decoration:underline}}
 @media(max-width:350px){.product-row{grid-template-columns:42px minmax(0,1fr) 16px;gap:8px;padding-inline:9px}.product-icon{width:40px;height:40px}.community-card{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Activity v1: no layout change without an advertised saved match. */
+.activity-row{display:contents}
+.activity-row.has-activity{display:block;position:relative;min-width:0}
+.has-activity .product-row{padding-right:calc(3.8rem + 48px);grid-template-columns:48px minmax(0,1fr)}
+.has-activity .product-row>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.resume-pill{position:absolute;right:34px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0 10px;border-radius:999px;background:var(--tip-action-primary,#073e28);color:#fff;text-decoration:none;font-size:.75rem;font-weight:750;line-height:1.2}
+.resume-pill[hidden]{display:none}
+.resume-pill:focus-visible{outline:2px solid var(--tip-heading);outline-offset:2px}
+@media(max-width:350px){.has-activity .product-row{grid-template-columns:42px minmax(0,1fr);padding-right:calc(3.8rem + 44px)}.resume-pill{right:30px;padding-inline:8px}.has-activity .product-row>svg{right:9px}}
+/* On heavily magnified text, keep both actions readable rather than squeezing copy. */
+@media(max-width:20rem){.has-activity .product-row{padding-right:40px;padding-bottom:60px}.resume-pill{top:auto;bottom:6px;right:34px;transform:none}.has-activity .product-row>svg{top:24px;transform:none}}

@@ -1,5 +1,6 @@
 import {mountProductHeader} from "./vendor/tipcore-0.1.3/components/product-menu/product-menu.mjs";
 import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=brand015";
+import {withActivity} from "./components/activity-row.mjs";
 import {productLink} from "./components/product-row.mjs";
 import {icon} from "./components/icons.mjs";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});
@@ -14,7 +15,7 @@ for(const pillar of pillars){
  const title=document.createElement("div");title.className="section-head";
  const h=document.createElement("h2");h.id=pillar.id+"-title";h.textContent=pillar.name;
  const promise=document.createElement("span");promise.textContent=pillar.promise;title.append(h,promise);section.append(title);
- const rows=document.createElement("div");rows.className="product-list";for(const product of productsFor(pillar.id))rows.append(productLink(product));section.append(rows);
+ const rows=document.createElement("div");rows.className="product-list";for(const product of productsFor(pillar.id))rows.append(withActivity(productLink(product)));section.append(rows);
  document.getElementById("products").append(section);
 }
 const website=document.getElementById("website");website.href=websiteUrl;website.insertAdjacentHTML("beforeend",icon("external"));

@@ -1,0 +1,23 @@
+name: Activity Awareness pilot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  activity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPDots
+          ref: 78c66061b3d3f3044c4eb5d6ed98a7abf9e5e64e
+          path: .activity-test/TIPDots
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/activity-browser.mjs

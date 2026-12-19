@@ -1,5 +1,5 @@
 # TIPClubhouse — Your Digital Golf Home
-V0.1.2 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects the three pillars; it is not a fourth pillar.
+V0.2.0 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects the three pillars; it is not a fourth pillar.
 
 Static HTML/CSS/ES modules. Serve locally with `python3 -m http.server 8765`. Run `npm test` for deterministic checks. Browser suite: `npm install && npx playwright install chromium && npm run test:browser`.
 
@@ -7,6 +7,9 @@ TIPCore 0.1.3 with 0.1.4 focus management / Registry 1.1.0 / Design System 1.1.0
 
 The single-page launcher has no bottom navigation; normal safe-area spacing and the universal header are retained.
 
-No authentication, telemetry, shared storage, data integration, service worker or forced registration. Manifest and My TIP capability contract are scaffolding only.
+No authentication, telemetry, shared database, cross-device data integration, service worker or forced registration. Optional Activity Status v1.0.0 uses same-origin browser storage for the TIPDots pilot only. Manifest and My TIP capability contract are scaffolding only.
 
 Deploy from main / root in Settings → Pages. No additional product changes required. See docs/acceptance.md.
+
+## Activity Awareness (V0.2)
+A separate Resume pill appears only for a currently advertised, valid unfinished TIPDots match. The normal product row still opens TIPDots home; the pill requests direct validated resumption. Existing saves are advertised on their next successful restoration. Missing, changed, corrupted or completed saves hide the pill; other products and My TIP remain unchanged. Same browser storage context only. The TIPCore Activity v1.0.0 module is pinned independently in vendor; no runtime network dependency.
