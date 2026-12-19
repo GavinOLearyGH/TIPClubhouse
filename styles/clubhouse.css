@@ -6,12 +6,10 @@ h1,h2,h3{color:var(--tip-heading);line-height:1.2}
 h1{font-size:clamp(1.5rem,5.8vw,1.75rem);letter-spacing:-.035em;font-weight:800}
 h2{font-size:1.125rem;font-weight:800;letter-spacing:-.02em}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--tip-focus);outline-offset:2px}
 .skip{position:fixed;top:-120px;left:8px;z-index:50;background:white;padding:12px;border-radius:8px}
 .skip:focus{top:8px}
 #clubhouse-header{max-width:var(--tip-layout-app);margin:auto}
 main{max-width:var(--tip-layout-app);margin:auto;padding:var(--tip-header-content-gap) var(--tip-gutter) calc(var(--bottom-height,80px) + 24px);display:grid;gap:20px}
-main:focus{outline:none}
 .welcome{display:grid;gap:5px}
 .welcome p,footer p{color:var(--tip-muted);font-size:.875rem}
 .community{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
