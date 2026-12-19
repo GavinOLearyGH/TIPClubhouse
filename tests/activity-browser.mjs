@@ -21,7 +21,7 @@ await context.route(origin+"/**",async route=>{
  try{await route.fulfill({body:await readFile(file),contentType:mime[extname(file)]||"application/octet-stream"});}catch{await route.fulfill({status:404,body:"Not found"});}
 });
 const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-const pill=page.locator(".resume-pill"),row=page.locator('.product-row[data-product="tipdots"]');
+const pill=page.locator(".activity-row:has(.product-row[data-product=tipdots]) .resume-pill"),row=page.locator('.product-row[data-product="tipdots"]');
 const goClub=async()=>{await page.goto(club);await row.waitFor();};
 const goDots=async suffix=>{await page.goto(dots+(suffix||""));await page.locator("#page-heading").waitFor();};
 const put=async raw=>page.evaluate(({k,raw})=>{if(raw===null)localStorage.removeItem(k);else localStorage.setItem(k,raw);},{k:SAVE_KEY,raw});

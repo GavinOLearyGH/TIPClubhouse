@@ -13,7 +13,7 @@ try{
   await page.goto("http://127.0.0.1:8765/");await page.locator(".product-row").last().waitFor();
   assert.equal(await page.locator(".product-row").count(),7);
   assert.equal(await page.locator("#bottom-nav,[aria-label=\"Clubhouse sections\"],.bottom-nav").count(),0);
-  assert.deepEqual(await page.locator(".product-row").evaluateAll(rows=>rows.map(r=>r.href)),clubhouseRegistry.menuProductIds.map(launchUrl));
+  assert.deepEqual(await page.locator(".product-row").evaluateAll(rows=>rows.map(r=>r.href)),clubhouseRegistry.menuProductIds.map(id=>id==="tipwars"?launchUrl(id)+"?home=1":launchUrl(id)));
   assert.equal(await page.locator("#website").getAttribute("href"),websiteUrl);
   assert.equal(await page.locator("main").evaluate(e=>getComputedStyle(e).paddingBottom),"24px");assert.equal(await page.locator(".community-card,#community").count(),0);
   const bounds=await page.locator(".tip-app-header__row").boundingBox();assert.equal(bounds.height,64);assert.ok(bounds.width<=560);

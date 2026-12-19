@@ -1,6 +1,6 @@
 import {mountProductHeader} from "./vendor/tipcore-0.1.3/components/product-menu/product-menu.mjs";
 import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=brand015";
-import {withActivity} from "./components/activity-row.mjs";
+import {withActivity} from "./components/activity-row.mjs?v=1.1.0";
 import {productLink} from "./components/product-row.mjs";
 import {icon} from "./components/icons.mjs";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});

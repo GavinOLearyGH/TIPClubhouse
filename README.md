@@ -13,3 +13,6 @@ Deploy from main / root in Settings → Pages. No additional product changes req
 
 ## Activity Awareness (V0.2)
 A separate Resume pill appears only for a currently advertised, valid unfinished TIPDots match. The normal product row still opens TIPDots home; the pill requests direct validated resumption. Existing saves are advertised on their next successful restoration. Missing, changed, corrupted or completed saves hide the pill; other products and My TIP remain unchanged. Same browser storage context only. The TIPCore Activity v1.0.0 module is pinned independently in vendor; no runtime network dependency.
+
+## Activity Status 1.1.0
+TIPCore 0.1.7 adds independent Resume pills for TIPDaily, TIPWars, and TIPDots. Product rows remain separate normal destinations (TIPWars uses its explicit home route). Resume uses validated same-origin metadata; the originating game verifies the saved activity and expiry before resuming. Browser storage changes and expiry hide stale pills; no identity or gameplay data is shared. Existing layout, other product links and My TIP foundation are unchanged.
