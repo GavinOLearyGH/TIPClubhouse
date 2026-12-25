@@ -1,8 +1,8 @@
-import {mountProductHeader} from "./vendor/tipcore-0.1.3/components/product-menu/product-menu.mjs";
-import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=0.3.0";
-import {withActivity} from "./components/activity-row.mjs?v=1.2.0";
-import {productLink} from "./components/product-row.mjs?v=0.3.0";
-import {icon} from "./components/icons.mjs?v=0.3.0";
+import {mountProductHeader} from "./vendor/tipcore-0.4.0/components/product-menu/product-menu.mjs";
+import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=0.4.0";
+import {withActivity} from "./components/activity-row.mjs?v=0.4.0";
+import {productLink} from "./components/product-row.mjs?v=0.4.0";
+import {icon} from "./components/icons.mjs?v=0.4.0";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});
 if(SHOW_COMMUNITY_SHORTCUTS){
  const community=document.createElement("div");community.id="community";community.className="community";community.setAttribute("aria-label","News and events");

@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: GavinOLearyGH/TIPCore
-          ref: ae7dce5bba0b1aac12b9ab16eb4e5755b048e647
+          ref: 9585a2d2288be939eb9cf908695692afd55deae7
           path: .activity-test/TIPCore
       - uses: actions/setup-node@v4
         with:

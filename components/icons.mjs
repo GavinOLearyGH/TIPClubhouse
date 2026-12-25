@@ -4,6 +4,7 @@ const paths={
  games:'<path d="M6 7h12a4 4 0 0 1 3.8 3l1 5a3 3 0 0 1-5 3l-3-3H9l-3 3a3 3 0 0 1-5-3l1-5a4 4 0 0 1 4-3zM6 10v4m-2-2h4m8 0h.01m3 2h.01"/>',
  studio:'<path d="m13 3 8 8-3 3-8-8zM10 8l-8 8 4 4 8-8M16 6l2-2 4 4-2 2"/>',
  tipos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ tiplinks:'<path d="M3 19c4-5 7-4 10-2s6 2 8-1M4 22c4-2 7-2 10-1M12 15V3l7 3-7 3"/>',
  tipdaily:'<path d="M5 21V3m0 1c5-3 9 3 14 0v10c-5 3-9-3-14 0M2 21h9"/>',
  tipwars:'<path d="m3 3 5 1 13 13-4 4L4 8 3 3Zm18 0-5 1-4 4M8 12l-5 5 4 4 5-5M15 17l4-4M5 15l4 4"/>',
  tipdots:'<rect x="6" y="3" width="13" height="17" rx="2"/><path d="M3 7v13a2 2 0 0 0 2 2h10M10 7h.01m5 4h.01m-5 5h.01"/>',

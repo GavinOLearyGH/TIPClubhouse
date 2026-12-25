@@ -1,5 +1,5 @@
 import {ACTIVITY_PRODUCTS,readProductActivity} from "../vendor/tipcore-activity-1.2.0/status-v1.mjs";
-const names={tipdots:"TIPDots",tipwars:"TIPWars",tipdaily:"TIPDaily",tippuzzle:"TIPPuzzle"};
+import {productById} from "../config/clubhouse-registry.mjs?v=0.4.0";
 export function withActivity(row){
  const id=row.dataset.product;if(!ACTIVITY_PRODUCTS.includes(id))return row;
  const base=new URL(row.href);
@@ -16,7 +16,7 @@ export function withActivity(row){
   const url=new URL(base);url.searchParams.set("resume","1");
   if(id!=="tipdots"&&activity.resumeId){url.searchParams.set("activity",activity.resumeId);url.searchParams.set("source",activity.sourceKey);}
   resume.href=url.href;
-  resume.setAttribute("aria-label","Resume saved "+names[id]+" "+activity.label+(id==="tipdots"?" match":""));
+  resume.setAttribute("aria-label","Resume saved "+productById(id).name+" "+activity.label+(id==="tipdots"?" match":""));
   if(activity.expiresAt)timer=setTimeout(refresh,Math.min(2147483647,Math.max(1,activity.expiresAt-Date.now())));
  }
  refresh();window.addEventListener("pageshow",refresh);window.addEventListener("storage",refresh);

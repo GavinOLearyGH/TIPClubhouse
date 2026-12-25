@@ -1,7 +1,7 @@
-import {registry} from "../vendor/tipcore-0.3.0/registry/products.generated.mjs";
-import {registryForHost,PREVIEW_HOST} from "../vendor/tipcore-0.3.0/registry/preview-routing.mjs";
-import {destination,validateRegistry} from "../vendor/tipcore-0.3.0/registry/registry.mjs";
-export const VERSION="0.3.0";
+import {registry} from "../vendor/tipcore-0.4.0/registry/products.generated.mjs";
+import {registryForHost,PREVIEW_HOST} from "../vendor/tipcore-0.4.0/registry/preview-routing.mjs";
+import {destination,validateRegistry} from "../vendor/tipcore-0.4.0/registry/registry.mjs";
+export const VERSION="0.4.0";
 // Temporarily suppress the two community shortcuts; registry remains intact.
 export const SHOW_COMMUNITY_SHORTCUTS=false;
 export const ENVIRONMENT="test"; // Preview only, including local desktop testing.
@@ -12,7 +12,7 @@ export const clubhouseRegistry={...projected,products:[...projected.products,{
  theme:"heritage",order:1,visible:true,status:"product-preview",productionUrl:null,
  previewUrl:"https://gavinolearygh.github.io/TIPClubhouse/",repository:"GavinOLearyGH/TIPClubhouse",
  sourceCommit:"f2838b6940c6439d8e7533aaf30ac95348ee3c21",evidence:"https://github.com/GavinOLearyGH/TIPClubhouse",
- sourcePath:".",productVersion:VERSION,note:"Local header identity only; not a fourth pillar or menu member."
+ sourcePath:".",productVersion:VERSION,note:"Local header identity only; not a pillar or menu member."
 }]};
 const problems=validateRegistry(clubhouseRegistry);
 if(problems.length)throw new Error(problems.join("; "));

@@ -1,0 +1,76 @@
+{
+  "tipCoreVersion": "0.4.0",
+  "registryVersion": "2.0.0",
+  "registrySchemaVersion": "2.0.0",
+  "activityStatusVersion": "1.2.0",
+  "designSystemVersion": "1.1.0",
+  "courseContractVersion": "1.0.0",
+  "sourceCommit": "9585a2d2288be939eb9cf908695692afd55deae7",
+  "files": [
+    {
+      "path": "vendor/tipcore-0.4.0/registry/preview-routing.mjs",
+      "sha256": "02801ed19d3ae55e4399c1a9fcc2faaf90da5369726c4bd7f0c7273ed7678dde",
+      "sourcePath": "registry/preview-routing.mjs"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/products.generated.mjs",
+      "sha256": "4e60bcb6a83da4d2c5ddf0402a3effd10a0b94d92e7a169e5183a10926cb7715",
+      "sourcePath": "registry/products.generated.mjs"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/products.json",
+      "sha256": "d961f01b4b645bad760db0fccfe9dc4ebd2d51d833ff76cb94c3efe83623ba4a",
+      "sourcePath": "registry/products.json"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/products.schema.json",
+      "sha256": "5dcb8a3aeac3f961e4b55518b4de39a338f580b110cb352e36330437fc172da4",
+      "sourcePath": "registry/products.schema.json"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/registry.mjs",
+      "sha256": "74c8e30a3c5aefb06c25d3bac0d34806094f9a04fc1e0a48c1c8c44907d07e56",
+      "sourcePath": "registry/registry.mjs"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/components/product-menu/product-menu.mjs",
+      "sha256": "6edca774be3a578cb887ce420fb0c74e932ca40f489d5fb39453bd348e64883a",
+      "sourcePath": "components/product-menu/product-menu.mjs"
+    },
+    {
+      "path": "vendor/tipcore-0.1.3/design/tokens.css",
+      "sha256": "7c551253f3a787c0f7f58a0c34be8371585a3cd640d4559fdec3a7d93c3883b9",
+      "sourcePath": "design/tokens.css"
+    },
+    {
+      "path": "vendor/tipcore-0.1.3/design/reference-components.css",
+      "sha256": "c861c5c7f4f3a89654b6de1b834e59b7aa81bdc82d274a3345c70216899d9d23",
+      "sourcePath": "design/reference-components.css"
+    },
+    {
+      "path": "vendor/tipcore-0.1.3/components/app-header/tip-shell-v1.1.css",
+      "sha256": "26cd2fe98722a7c3c1018743017346c052a2fe1326d81e5bcdae9bea9f5a7202",
+      "sourcePath": "components/app-header/tip-shell-v1.1.css"
+    },
+    {
+      "path": "vendor/tipcore-0.1.3/components/product-menu/menu.css",
+      "sha256": "e21c450f2f0c9aecf4e0d2baacff702d584511966f5ae513bba149651881356a",
+      "sourcePath": "components/product-menu/menu.css"
+    },
+    {
+      "path": "vendor/tipcore-0.1.4/design/focus.css",
+      "sha256": "6fb2bdeee39211446498d0c06cdbbee1d884b64306acf4c95072832f5952c608",
+      "sourcePath": "design/focus.css"
+    },
+    {
+      "path": "vendor/tipcore-activity-1.2.0/README.md",
+      "sha256": "756b47baed14daa03a71761c4de79cbf36033aa72336694505330fcd0a6985e2",
+      "sourcePath": "activity/README.md"
+    },
+    {
+      "path": "vendor/tipcore-activity-1.2.0/status-v1.mjs",
+      "sha256": "6d1df3882c6486d21de9bd0d24a8aa7b9ac3537bc8858a2656147f1738a866a0",
+      "sourcePath": "activity/status-v1.mjs"
+    }
+  ]
+}

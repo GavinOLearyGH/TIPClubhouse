@@ -17,3 +17,11 @@ The bottom menu and associated scroll tracking are removed. Browser tests verify
 
 ## V0.3 — TIPPuzzle
 Acceptance: pinned upstream registry and Activity hashes, eight launchers (4/1/3), exact preview route, separate normal and Resume actions, latest valid current-day puzzle and fallback, exclusive midnight ET incl. DST, invalid sources and completed/reset/blank exclusions. Tests use the pinned producer and isolated browser storage; only Clubhouse is deployed. All prior product controls, focus, routes and hidden community links are retained.
+
+## V0.4 — Four-Pillar Experience
+
+Approved TIPClubhouse adoption only. Exact baseline `f57a8aeed56f58431925e69cf9a0c98158be193b` reconstructed from GitHub tree `3a7e3962fa6f18ab7f143ed11a882fc4495cdca6`; original automated suite 13/13 passed. Core source pin `9585a2d2288be939eb9cf908695692afd55deae7`; local generated bundle and all new/retained pinned bytes verified. V0.4 automated Node suite 15/15 passed, including four simultaneous synthetic Resume records, exact normal/Resume URLs, Springhaven's new accessible label, no TIPLinks activity reads, invalidation of one source without affecting others and no consumer storage writes. Historical 0.1.5 source verification remains passing.
+
+Browser runner checks eight viewport sizes, actual four groups and nine rows/menu links, preview destinations, hidden community cards, 48px controls, Escape focus restoration, footer reachability, 200% type reflow, four simultaneous Resume pills and nonoverlapping active-row copy/pill geometry. Cross-product workflow keeps existing read-only pinned producer/fixture suites and Chromium/WebKit focus checks. Browser executables unavailable in local authoring environment; CI and Pages observation provide subsequent verification, and actual physical Safari/mobile review is not certified. All data used in tests are synthetic, isolated or pinned producer fixtures; no external game is played.
+
+No consumer app except TIPClubhouse is changed. Springhaven, TIPmas, live website, production services, player data, TIPLinks/Platform, training, gaming and equipment applications retain their existing deployed pins. Future adoption requires separate approval.

@@ -37,7 +37,7 @@ for(const [name,engine] of [["Chromium",chromium],["WebKit",webkit]]){
     const start=async x=>{await open(x);await p.locator(".cell.available").first().click();assert.ok(await raw(progressKey(x)));await p.locator("#play-back").click();await p.locator("#daily-levels").waitFor();};
     const hidden=async()=>{await pill.waitFor({state:"hidden"});assert.equal(await pill.getAttribute("href"),null);};
     const target=async x=>{await pill.waitFor();const link=new URL(await pill.getAttribute("href"));assert.equal(link.origin+link.pathname,puzzle);assert.equal(link.searchParams.get("resume"),"1");assert.equal(link.searchParams.get("activity"),x.id);assert.equal(link.searchParams.get("source"),progressKey(x));assert.match(await pill.getAttribute("aria-label"),/^Resume saved TIPPuzzle /);return link.href;};
-    await goClub();await hidden();assert.equal(await row.getAttribute("href"),puzzle);assert.equal(await p.locator(".product-row").count(),8);
+    await goClub();await hidden();assert.equal(await row.getAttribute("href"),puzzle);assert.equal(await p.locator(".product-row").count(),9);
     await row.click();await p.locator("#daily-levels").waitFor();
     await open(easy);await p.locator("#play-back").click();await p.locator("#daily-levels").waitFor();await goClub();await hidden();
     await home();await start(easy);await start(medium);await start(hard);

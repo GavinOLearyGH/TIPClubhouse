@@ -1,13 +1,13 @@
 # TIPClubhouse — Your Digital Golf Home
-V0.3.0 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects the three pillars; it is not a fourth pillar.
+V0.4.0 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
 
 Static HTML/CSS/ES modules. Serve locally with `python3 -m http.server 8765`. Run `npm test` for deterministic checks. Browser suite: `npm install && npx playwright install chromium && npm run test:browser`.
 
-TIPCore 0.1.3 with 0.1.4 focus management / Registry 1.1.0 / Design System 1.1.0: byte-identical snapshot from TIPStudio, including identity files. The local registry projection uses test URLs at all times; master registry is unchanged. Public website link is intentional. No production deployment or separate production registry has been approved. Special Events and TGN are temporarily hidden from Clubhouse, with approved preview destinations retained in the registry for later reactivation.
+TIPCore 0.4.0 / Registry and schema 2.0.0 / Activity Status 1.2.0 / Design System 1.1.0. The existing CSS, identity and focus slice (0.1.4) remain unchanged. The shared menu renderer is byte-identical, vendored with the matching 2.0.0 validator and generated registry. The local registry projection uses test URLs at all times; master registry is unchanged. Public website link is intentional. No production deployment or separate production registry has been approved. Special Events and TGN are temporarily hidden from Clubhouse, with approved preview destinations retained in the registry for later reactivation.
 
 The single-page launcher has no bottom navigation; normal safe-area spacing and the universal header are retained.
 
-No authentication, telemetry, shared database, cross-device data integration, service worker or forced registration. Optional Activity Status v1.0.0 uses same-origin browser storage for the TIPDots pilot only. Manifest and My TIP capability contract are scaffolding only.
+No authentication, telemetry, shared database, cross-device data integration, service worker or forced registration. Optional Activity Status 1.2.0 reads same-origin metadata for TIPDaily Springhaven, TIPWars, TIPDots and TIPPuzzle only. Manifest and My TIP capability contract are scaffolding only.
 
 Deploy from main / root in Settings → Pages. No additional product changes required. See docs/acceptance.md.
 
@@ -18,4 +18,17 @@ A separate Resume pill appears only for a currently advertised, valid unfinished
 TIPCore 0.1.7 adds independent Resume pills for TIPDaily, TIPWars, and TIPDots. Product rows remain separate normal destinations (TIPWars uses its explicit home route). Resume uses validated same-origin metadata; the originating game verifies the saved activity and expiry before resuming. Browser storage changes and expiry hide stale pills; no identity or gameplay data is shared. Existing layout, other product links and My TIP foundation are unchanged.
 
 ## V0.3 — TIPPuzzle integration
-TIPCore 0.3.0 (`ae7dce5bba0b1aac12b9ab16eb4e5755b048e647`), Registry 1.3.0 and Activity Status 1.2.0 are vendored separately; the unchanged Design System 1.1.0 header/focus slices remain pinned. Eight launchers (4/1/3) with TIPPuzzle after TIPDots. Today's latest eligible unfinished daily puzzle is advertised by TIPPuzzle, not inferred from saves; direct resume uses the validated ID and source, with exclusive midnight ET expiry. No storage writes, no migration, no changes to any producer or production. The cross-product workflow checks out the pinned TIPPuzzle producer read-only, validates upstream bundle hashes and exercises Chromium and WebKit.
+TIPCore 0.3.0 (`ae7dce5bba0b1aac12b9ab16eb4e5755b048e647`), Registry 1.3.0 and Activity Status 1.2.0 are vendored separately; the unchanged Design System 1.1.0 header/focus slices remain pinned. At V0.3, eight launchers (4/1/3) with TIPPuzzle after TIPDots. Today's latest eligible unfinished daily puzzle is advertised by TIPPuzzle, not inferred from saves; direct resume uses the validated ID and source, with exclusive midnight ET expiry. No storage writes, no migration, no changes to any producer or production. The cross-product workflow checks out the pinned TIPPuzzle producer read-only, validates upstream bundle hashes and exercises Chromium and WebKit.
+
+## V0.4 — The Four-Pillar Experience
+
+Adopt [TIPCore 0.4.0](https://github.com/GavinOLearyGH/TIPCore/tree/9585a2d2288be939eb9cf908695692afd55deae7) and [the approved Clubhouse handoff](https://github.com/GavinOLearyGH/TIPCore/blob/9585a2d2288be939eb9cf908695692afd55deae7/docs/architecture/TIPClubhouse-four-pillar-handoff.md).
+
+- TIPGolf · Play the Course: TIPLinks, TIPDaily Springhaven.
+- TIPGames · Play the Game: TIPWars, TIPDots, TIPPuzzle.
+- TIPStudio · Build the Bag: TIPStudio.
+- TIPTraining · Build the Player: TIPCoach, TIP7, TIP9.
+
+The nine rows and shared menu are rendered from the locally vendored registry. TIPLinks opens its verified independent 18-hole estate practice preview; it is not a Resume producer and has no production URL. TIPDaily Springhaven is a display-name alignment on existing technical ID `tipdaily`, with the same preview route and Resume target. This release adds only a course-themed decorative icon and updates public descriptions/labels; no changes to normal row/pill behavior, underlying activity bindings, saves, scoring, CSS, crest, focus rules or game navigation. Community shortcuts stay hidden; My TIP remains inactive.
+
+Check `vendor/tipcore-0.4.0/PIN.json` for exact bundle and protected component hashes. Existing old vendor snapshots are retained for legacy tests and rollback. Only the new registry and matching renderer are active. This is a TIPClubhouse-only preview and does not authorize further product adoption, Springhaven, TIPmas, production or live website updates.
