@@ -8,7 +8,7 @@ permissions:
 jobs:
   activity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -26,10 +26,28 @@ jobs:
           repository: GavinOLearyGH/TIPOS_V3.0
           ref: aba23d2df358583a1ca0e9764e172b75fa531424
           path: .activity-test/TIPOS_V3.0
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPPuzzle
+          ref: 25c55f855cf424c4de2eafb06fb2063d44dec533
+          path: .activity-test/TIPPuzzle
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPCore
+          ref: ae7dce5bba0b1aac12b9ab16eb4e5755b048e647
+          path: .activity-test/TIPCore
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm run check
+        working-directory: .activity-test/TIPCore
+      - run: node tests/verify-upstream.mjs
+      - run: npm test
+        working-directory: .activity-test/TIPPuzzle
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
       - run: node tests/activity-browser.mjs
       - run: node tests/games-activity-browser.mjs
+      - run: node tests/puzzle-activity-browser.mjs
+      - run: node tests/brand-015-browser.mjs
+      - run: node tests/focus-014-browser.mjs

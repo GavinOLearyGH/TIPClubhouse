@@ -1,0 +1,44 @@
+{
+  "tipCoreVersion": "0.3.0",
+  "registryVersion": "1.3.0",
+  "activityStatusVersion": "1.2.0",
+  "designSystemVersion": "1.1.0",
+  "sourceCommit": "ae7dce5bba0b1aac12b9ab16eb4e5755b048e647",
+  "files": [
+    {
+      "path": "vendor/tipcore-0.3.0/registry/preview-routing.mjs",
+      "sha256": "02801ed19d3ae55e4399c1a9fcc2faaf90da5369726c4bd7f0c7273ed7678dde",
+      "sourcePath": "registry/preview-routing.mjs"
+    },
+    {
+      "path": "vendor/tipcore-0.3.0/registry/products.generated.mjs",
+      "sha256": "c09e92b35d8bb53dcb2ee97eef253b268a106126f8a7aab43fdd8970a48e54aa",
+      "sourcePath": "registry/products.generated.mjs"
+    },
+    {
+      "path": "vendor/tipcore-0.3.0/registry/products.json",
+      "sha256": "d3d08d151c1c84ad070e58a7ade7c9201e9e40d6297fb2ee58ad81678e6b5ece",
+      "sourcePath": "registry/products.json"
+    },
+    {
+      "path": "vendor/tipcore-0.3.0/registry/products.schema.json",
+      "sha256": "549b4750b258ce4d6c2802642d0692aef9383cc38d4fe8791e74fc923aa3ee8d",
+      "sourcePath": "registry/products.schema.json"
+    },
+    {
+      "path": "vendor/tipcore-0.3.0/registry/registry.mjs",
+      "sha256": "3e235adfd139a4a907d15e5f880b6c646138a5dd20003a71e12f4c205984ef7d",
+      "sourcePath": "registry/registry.mjs"
+    },
+    {
+      "path": "vendor/tipcore-activity-1.2.0/README.md",
+      "sha256": "756b47baed14daa03a71761c4de79cbf36033aa72336694505330fcd0a6985e2",
+      "sourcePath": "activity/README.md"
+    },
+    {
+      "path": "vendor/tipcore-activity-1.2.0/status-v1.mjs",
+      "sha256": "6d1df3882c6486d21de9bd0d24a8aa7b9ac3537bc8858a2656147f1738a866a0",
+      "sourcePath": "activity/status-v1.mjs"
+    }
+  ]
+}

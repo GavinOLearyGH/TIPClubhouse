@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 — 2026-12-24
+- Add TIPPuzzle as the fourth TIP Games launcher with independent, validated daily Resume action. Adopt pinned TIPCore 0.3.0 / Registry 1.3.0 / Activity Status 1.2.0. Preserve other products, routing and layout.
+
 ## 0.1.2
 - Remove redundant bottom navigation, scroll tracking and reserved navigation spacing. Preserve the header, all seven launchers, footer website link, focus management, hidden community shortcuts and My TIP foundation.
 

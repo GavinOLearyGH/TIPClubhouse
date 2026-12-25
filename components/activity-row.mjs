@@ -1,5 +1,5 @@
-import {ACTIVITY_PRODUCTS,readProductActivity} from "../vendor/tipcore-activity-1.1.0/status-v1.mjs";
-const names={tipdots:"TIPDots",tipwars:"TIPWars",tipdaily:"TIPDaily"};
+import {ACTIVITY_PRODUCTS,readProductActivity} from "../vendor/tipcore-activity-1.2.0/status-v1.mjs";
+const names={tipdots:"TIPDots",tipwars:"TIPWars",tipdaily:"TIPDaily",tippuzzle:"TIPPuzzle"};
 export function withActivity(row){
  const id=row.dataset.product;if(!ACTIVITY_PRODUCTS.includes(id))return row;
  const base=new URL(row.href);

@@ -7,6 +7,7 @@ const paths={
  tipdaily:'<path d="M5 21V3m0 1c5-3 9 3 14 0v10c-5 3-9-3-14 0M2 21h9"/>',
  tipwars:'<path d="m3 3 5 1 13 13-4 4L4 8 3 3Zm18 0-5 1-4 4M8 12l-5 5 4 4 5-5M15 17l4-4M5 15l4 4"/>',
  tipdots:'<rect x="6" y="3" width="13" height="17" rx="2"/><path d="M3 7v13a2 2 0 0 0 2 2h10M10 7h.01m5 4h.01m-5 5h.01"/>',
+ tippuzzle:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M5.5 5.5h1m10 6h1m-7 6h1"/>',
  tipstudio:'<path d="m13 3 8 8-3 3-8-8zM10 8l-8 8 4 4 8-8M16 6l2-2 4 4-2 2"/>',
  tipcoach:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 11h7m-7 4h4"/>',
  tip7:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',

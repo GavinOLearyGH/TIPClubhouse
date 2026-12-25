@@ -14,3 +14,6 @@ Community shortcuts are disabled by a local feature flag. The registry remains u
 
 ## V0.1.2 update
 The bottom menu and associated scroll tracking are removed. Browser tests verify that no bottom menu exists, normal bottom spacing is retained, seven launcher URLs and website link remain correct, the universal menu and focus work, and the footer is reachable at all eight viewport sizes. TIPCore 0.1.4 focus management and My TIP contract remain unchanged.
+
+## V0.3 — TIPPuzzle
+Acceptance: pinned upstream registry and Activity hashes, eight launchers (4/1/3), exact preview route, separate normal and Resume actions, latest valid current-day puzzle and fallback, exclusive midnight ET incl. DST, invalid sources and completed/reset/blank exclusions. Tests use the pinned producer and isolated browser storage; only Clubhouse is deployed. All prior product controls, focus, routes and hidden community links are retained.

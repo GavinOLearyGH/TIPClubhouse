@@ -1,5 +1,5 @@
 # TIPClubhouse — Your Digital Golf Home
-V0.2.0 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects the three pillars; it is not a fourth pillar.
+V0.3.0 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects the three pillars; it is not a fourth pillar.
 
 Static HTML/CSS/ES modules. Serve locally with `python3 -m http.server 8765`. Run `npm test` for deterministic checks. Browser suite: `npm install && npx playwright install chromium && npm run test:browser`.
 
@@ -16,3 +16,6 @@ A separate Resume pill appears only for a currently advertised, valid unfinished
 
 ## Activity Status 1.1.0
 TIPCore 0.1.7 adds independent Resume pills for TIPDaily, TIPWars, and TIPDots. Product rows remain separate normal destinations (TIPWars uses its explicit home route). Resume uses validated same-origin metadata; the originating game verifies the saved activity and expiry before resuming. Browser storage changes and expiry hide stale pills; no identity or gameplay data is shared. Existing layout, other product links and My TIP foundation are unchanged.
+
+## V0.3 — TIPPuzzle integration
+TIPCore 0.3.0 (`ae7dce5bba0b1aac12b9ab16eb4e5755b048e647`), Registry 1.3.0 and Activity Status 1.2.0 are vendored separately; the unchanged Design System 1.1.0 header/focus slices remain pinned. Eight launchers (4/1/3) with TIPPuzzle after TIPDots. Today's latest eligible unfinished daily puzzle is advertised by TIPPuzzle, not inferred from saves; direct resume uses the validated ID and source, with exclusive midnight ET expiry. No storage writes, no migration, no changes to any producer or production. The cross-product workflow checks out the pinned TIPPuzzle producer read-only, validates upstream bundle hashes and exercises Chromium and WebKit.
