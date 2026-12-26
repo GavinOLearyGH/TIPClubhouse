@@ -1,7 +1,7 @@
 import {registry} from "../vendor/tipcore-0.4.0/registry/products.generated.mjs";
 import {registryForHost,PREVIEW_HOST} from "../vendor/tipcore-0.4.0/registry/preview-routing.mjs";
 import {destination,validateRegistry} from "../vendor/tipcore-0.4.0/registry/registry.mjs";
-export const VERSION="0.5.1";
+export const VERSION="0.5.2";
 // Temporarily suppress the two community shortcuts; registry remains intact.
 export const SHOW_COMMUNITY_SHORTCUTS=false;
 export const ENVIRONMENT="test"; // Preview only, including local desktop testing.

@@ -30,3 +30,8 @@
 - Replace the preview dashboard with a compact, accessible two-row indicator and weekday highlights.
 - Preserve all activity history, existing streak calculations, pilot integrations, independent storage and Resume actions.
 - Distinguish a real zero streak from unavailable or partial history; move storage explanation to Home Screen help.
+
+## V0.5.2 — Daily Touch Ecosystem Compatibility
+- Pin TIPCore 0.6.0 / Daily Touch 1.1.0 and verify generated bundle hashes; retain frozen 1.0.0 slice.
+- Read existing pilot and expanded events in the same ledger, without migration or writing activity.
+- Preserve the exact compact card, all routes, independent histories and Activity Awareness; no expansion producers enabled.

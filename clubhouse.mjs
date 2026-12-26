@@ -1,8 +1,8 @@
 import {mountProductHeader} from "./vendor/tipcore-0.4.0/components/product-menu/product-menu.mjs";
-import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=0.5.1";
+import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=0.5.2";
 import {withActivity} from "./components/activity-row.mjs?v=0.4.0";
 import {productLink} from "./components/product-row.mjs?v=0.4.0";
-import {mountDailyTouch} from "./components/daily-touch.mjs?v=0.5.1";
+import {mountDailyTouch} from "./components/daily-touch.mjs?v=0.5.2";
 import {mountHomeScreen} from "./components/home-screen.mjs?v=0.4.1";
 import {icon} from "./components/icons.mjs?v=0.4.0";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});

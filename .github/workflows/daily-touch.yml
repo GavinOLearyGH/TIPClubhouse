@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: GavinOLearyGH/TIPCore
-          ref: 48ca31adf43dab821e95dca7d4bcdb4b513037df
+          ref: 90742ca6af1aefd2ae278f22c191b10de22aaaf1
           path: .daily-touch-test/TIPCore
       - run: npm run check
         working-directory: .daily-touch-test/TIPCore
