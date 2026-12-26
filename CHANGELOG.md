@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1 — The Home Screen Experience
+- Optional dismissible installation card, native prompt when available, manual device guidance, and footer help. No gameplay, routing, activity or shared contract changes.
+
 ## 0.4.0 — 2026-12-24 ET
 - Adopt TIPCore 0.4.0 / Registry and schema 2.0.0. Four pillars, nine ordered launchers, TIPLinks practice preview and TIPDaily Springhaven display name. Both Clubhouse and the universal menu use the exact pinned registry.
 - Preserve Activity Status 1.2.0 and all four Resume integrations, preview routes, local layout, focus and Heritage styling. TIPLinks does not advertise activity. Update accessible Resume label from the registry. No other product or production changes.

@@ -1,5 +1,5 @@
 # TIPClubhouse — Your Digital Golf Home
-V0.4.0 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
+V0.4.1 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
 
 Static HTML/CSS/ES modules. Serve locally with `python3 -m http.server 8765`. Run `npm test` for deterministic checks. Browser suite: `npm install && npx playwright install chromium && npm run test:browser`.
 
@@ -7,7 +7,7 @@ TIPCore 0.4.0 / Registry and schema 2.0.0 / Activity Status 1.2.0 / Design Syste
 
 The single-page launcher has no bottom navigation; normal safe-area spacing and the universal header are retained.
 
-No authentication, telemetry, shared database, cross-device data integration, service worker or forced registration. Optional Activity Status 1.2.0 reads same-origin metadata for TIPDaily Springhaven, TIPWars, TIPDots and TIPPuzzle only. Manifest and My TIP capability contract are scaffolding only.
+No authentication, telemetry, shared database, cross-device data integration, service worker or forced registration. Optional Activity Status 1.2.0 reads same-origin metadata for TIPDaily Springhaven, TIPWars, TIPDots and TIPPuzzle only. My TIP capability contract remains scaffolding only.
 
 Deploy from main / root in Settings → Pages. No additional product changes required. See docs/acceptance.md.
 
@@ -32,3 +32,6 @@ Adopt [TIPCore 0.4.0](https://github.com/GavinOLearyGH/TIPCore/tree/9585a2d2288b
 The nine rows and shared menu are rendered from the locally vendored registry. TIPLinks opens its verified independent 18-hole estate practice preview; it is not a Resume producer and has no production URL. TIPDaily Springhaven is a display-name alignment on existing technical ID `tipdaily`, with the same preview route and Resume target. This release adds only a course-themed decorative icon and updates public descriptions/labels; no changes to normal row/pill behavior, underlying activity bindings, saves, scoring, CSS, crest, focus rules or game navigation. Community shortcuts stay hidden; My TIP remains inactive.
 
 Check `vendor/tipcore-0.4.0/PIN.json` for exact bundle and protected component hashes. Existing old vendor snapshots are retained for legacy tests and rollback. Only the new registry and matching renderer are active. This is a TIPClubhouse-only preview and does not authorize further product adoption, Springhaven, TIPmas, production or live website updates.
+
+## V0.4.1 — The Home Screen Experience
+A dismissible voluntary invitation sits below the welcome heading. Its only persisted preference is `tipclubhouse.install-dismissed.v1`. A native install prompt is used when a browser supplies one; otherwise a user-initiated, device-appropriate help dialog explains the manual route. The footer help remains available after dismissal. Standalone launches hide the invitation and redundant help. No service worker, offline promise, authentication, storage migration or Activity Awareness change. Actual Home Screen installation and cross-product storage continuity must be confirmed on a physical device; installed app and browser contexts may differ.

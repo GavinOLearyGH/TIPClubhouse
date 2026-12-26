@@ -14,6 +14,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:browser
+      - run: node tests/install-browser.mjs
       - run: node tests/links.mjs
