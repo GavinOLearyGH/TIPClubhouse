@@ -1,5 +1,5 @@
 // Consumer only. No credit on a visit, install, launch, or Resume.
-import {createIndexedDBStore,nextMidnightET,dayMs} from "../vendor/tipcore-0.6.0/daily-touch/1.1.0/index.mjs";
+import {createIndexedDBStore,nextMidnightET,dayMs} from "../vendor/tipcore-0.8.0/daily-touch/1.2.0/index.mjs";
 const dayShort=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"UTC"});
 const dayLong=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
 export function dailyTouchView(snapshot){

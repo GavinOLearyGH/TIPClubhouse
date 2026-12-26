@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: GavinOLearyGH/TIPWars
-          ref: eb052de406142fa652cd5d349e360720c6e858a0
+          ref: fb7b73a3cd78471df11ad475a3508e01c14c454a
           path: .activity-test/TIPWars
       - uses: actions/checkout@v4
         with:

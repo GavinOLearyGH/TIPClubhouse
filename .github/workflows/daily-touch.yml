@@ -20,6 +20,14 @@ jobs:
       - run: npm run check
         working-directory: .daily-touch-test/TIPCore
       - run: node tests/verify-daily-touch-upstream.mjs .daily-touch-test/TIPCore
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPCore
+          ref: 17a830e6dd0a9a3bce247bb77b9e5fb48a65bc59
+          path: .daily-touch-test/TIPCore-0.8.0
+      - run: npm run check
+        working-directory: .daily-touch-test/TIPCore-0.8.0
+      - run: node tests/verify-arena-upstream.mjs .daily-touch-test/TIPCore-0.8.0
       - run: npm test
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit

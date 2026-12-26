@@ -1,5 +1,5 @@
 # TIPClubhouse — Your Digital Golf Home
-V0.5A (0.5.0) — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
+V0.6.0 — The Range Arena Integration — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
 
 Static HTML/CSS/ES modules. Serve locally with `python3 -m http.server 8765`. Run `npm test` for deterministic checks. Browser suite: `npm install && npx playwright install chromium && npm run test:browser`.
 
@@ -44,3 +44,6 @@ Compact two-row indicator: title and current streak, seven weekday labels (compl
 
 ## V0.5.2 — Daily Touch Ecosystem Compatibility
 Reader-first adoption of TIPCore 0.6.0 (`90742ca6af1aefd2ae278f22c191b10de22aaaf1`), Daily Touch 1.1.0 with Registry 2.0.0. The compact V0.5.1 card is unchanged. The new reader accepts 1.0.0 pilot events and 1.1.0 events for the five approved expansion products; existing 1.0.0 pilot producers remain unchanged. No migration, backfill, write, reset, rekey or identity/sync. Browser and installed app partitions remain intentionally separate. No service worker is registered or introduced; versioned module URLs provide cache transition on reload. The expansion producers require separately approved deployments, with Springhaven deferred. Retain the new reader if rolling back any future producer. Physical mobile sign-off remains a product-owner gate.
+
+## V0.6.0 — The Range Arena Integration
+Adopt [TIPCore 0.8.0](https://github.com/GavinOLearyGH/TIPCore/tree/17a830e6dd0a9a3bce247bb77b9e5fb48a65bc59) and its [reader-first adoption handoff](https://github.com/GavinOLearyGH/TIPCore/blob/17a830e6dd0a9a3bce247bb77b9e5fb48a65bc59/docs/architecture/tipwars-transition/TIPClubhouse-adoption.md). Registry 2.1.0 and Daily Touch 1.2.0 replace the active pins; Activity Status 1.2.0 and Design System 1.1.0 stay unchanged. The nine public launcher slots are retained. TIPWars now opens the Range Arena root without a query or a legacy Resume pill. Original campaign identity remains hidden; direct legacy links and the original product's saved data are untouched. Three other supported Resume products retain their exact routes. The unchanged compact read-only card accepts 1.0.0, 1.1.0 and 1.2.0 records together with historical campaign identity intact. No gameplay, event generation, ledger migration or new service worker. The prior reader remains vendored for historical compatibility and stale-cache tests only. Producer adoption is a separate release gate after verified deployment and physical Safari/Home Screen checks. No TIPTour launcher.

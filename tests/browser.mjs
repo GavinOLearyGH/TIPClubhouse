@@ -29,7 +29,7 @@ try{
   assert.deepEqual(await page.locator(".product-row strong").allTextContents(),["TIPLinks","TIPDaily Springhaven","TIPWars","TIPDots","TIPPuzzle","TIPStudio","TIPCoach","TIP7","TIP9"]);
   assert.equal(await page.locator('.activity-row:has([data-product="tiplinks"])').count(),0);
   assert.equal(await page.locator("#bottom-nav,[aria-label=\"Clubhouse sections\"],.bottom-nav").count(),0);
-  assert.deepEqual(await page.locator(".product-row").evaluateAll(rows=>rows.map(r=>r.href)),clubhouseRegistry.menuProductIds.map(id=>id==="tipwars"?launchUrl(id)+"?home=1":launchUrl(id)));
+  assert.deepEqual(await page.locator(".product-row").evaluateAll(rows=>rows.map(r=>r.href)),clubhouseRegistry.menuProductIds.map(launchUrl));
   assert.equal(await page.locator("#website").getAttribute("href"),websiteUrl);
   assert.equal(await page.locator("main").evaluate(e=>getComputedStyle(e).paddingBottom),"24px");assert.equal(await page.locator(".community-card,#community").count(),0);
   const bounds=await page.locator(".tip-app-header__row").boundingBox();assert.equal(bounds.height,64);assert.ok(bounds.width<=560);
@@ -45,8 +45,11 @@ try{
   await page.locator(".tip-app-header__identity").evaluate(e=>e.click());assert.equal(await page.evaluate(()=>window.scrollY),0);
   await page.evaluate(records=>{for(const [k,v] of records)localStorage.setItem(k,v)},[...fixture]);
   await page.reload();await page.locator(".product-row").last().waitFor();
-  assert.equal(await page.locator(".resume-pill:visible").count(),4);
+  assert.equal(await page.locator(".resume-pill:visible").count(),3);
   assert.equal(await page.locator('.activity-row:has([data-product="tiplinks"])').count(),0);
+  assert.equal(await page.locator('.product-row[data-product="tipwars"]').count(),0);
+  assert.equal(await page.locator('.activity-row:has([data-product="tipwars-arena"])').count(),0);
+  assert.equal(await page.locator('.product-row[data-product="tipwars-arena"] small').textContent(),"The Range Arena");
   const daily=page.locator('.activity-row:has([data-product="tipdaily"])');
   const dailyPill=daily.locator(".resume-pill"), dailyCopy=daily.locator(".product-copy");
   assert.equal(await dailyPill.getAttribute("aria-label"),"Resume saved TIPDaily Springhaven Saved");

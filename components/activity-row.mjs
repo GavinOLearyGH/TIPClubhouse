@@ -1,9 +1,8 @@
 import {ACTIVITY_PRODUCTS,readProductActivity} from "../vendor/tipcore-activity-1.2.0/status-v1.mjs";
-import {productById} from "../config/clubhouse-registry.mjs?v=0.4.0";
+import {productById} from "../config/clubhouse-registry.mjs?v=0.6.0";
 export function withActivity(row){
- const id=row.dataset.product;if(!ACTIVITY_PRODUCTS.includes(id))return row;
+ const id=row.dataset.product;if(id==="tipwars"||!ACTIVITY_PRODUCTS.includes(id))return row;
  const base=new URL(row.href);
- if(id==="tipwars"){const home=new URL(base);home.searchParams.set("home","1");row.href=home.href;}
  const wrapper=document.createElement("div");wrapper.className="activity-row";
  const resume=document.createElement("a");resume.hidden=true;resume.className="resume-pill";resume.textContent="Resume";
  wrapper.append(row,resume);

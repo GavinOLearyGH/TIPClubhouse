@@ -1,5 +1,10 @@
 # Changelog
 
+## V0.6.0 — The Range Arena Integration
+- Adopt TIPCore 0.8.0 / Registry 2.1.0 / Daily Touch 1.2.0 reader-first. Retain historical campaigns and pilot events unchanged.
+- Replace the public TIPWars slot with the independent Arena identity, normal root launch, same competition icon and no legacy or Arena Resume pill. Preserve all other activity and launcher paths.
+- Verify late cached-reader partial behavior, byte-for-byte ledger continuity and independent browser/Home Screen partitions. No producer activation or cross-product changes.
+
 ## 0.5.0 — V0.5A Daily Touch Foundation
 - Pin Daily Touch Contract 1.0.0 and matching registry from TIPCore 0.5.0. Add the read-only local habit card, seven-day history, streak summary and neutral unavailable state. No activity producers or other product changes.
 

@@ -18,3 +18,13 @@ test("0.6.0 expanded runtime pin matches exact bytes and preserves Registry 2.0.
  for(const f of expanded.files)assert.equal(createHash("sha256").update(readFileSync(new URL(f.path,root))).digest("hex"),f.sha256,f.path);
  assert.deepEqual(newRegistry,expandedRegistry);
 });
+
+test("0.8.0 Arena reader and registry/header pin verified; previous bundles remain intact",()=>{
+ const pin=JSON.parse(readFileSync(new URL("vendor/tipcore-0.8.0/PIN.json",root)));
+ assert.equal(pin.sourceCommit,"17a830e6dd0a9a3bce247bb77b9e5fb48a65bc59");
+ assert.equal(pin.dailyTouchVersion,"1.2.0");
+ assert.equal(pin.registryVersion,"2.1.0");
+ assert.equal(pin.activityStatusVersion,"1.2.0");
+ assert.deepEqual(pin.compatibleVersions,["1.0.0","1.1.0","1.2.0"]);
+ for(const f of pin.files)assert.equal(createHash("sha256").update(readFileSync(new URL(f.path,root))).digest("hex"),f.sha256,f.path);
+});

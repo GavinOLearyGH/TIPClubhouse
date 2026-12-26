@@ -9,7 +9,7 @@ import {weeklyDefinition,createWeeklyRun} from "../.activity-test/TIPWars/src/we
 import {newCompetition,dayKey} from "../.activity-test/TIPOS_V3.0/daily-challenge/course/releases/0.3.0-8fab16d21f/core/competition.mjs";
 const now=Date.now(),week=weeklyDefinition(now),day=dayKey(new Date(now)),build="0.3.0-8fab16d21f";
 const club="https://gavinolearygh.github.io/TIPClubhouse/",origin=new URL(club).origin,root=resolve(".");
-const dots=launchUrl("tipdots"),wars=launchUrl("tipwars"),daily=launchUrl("tipdaily");
+const dots=launchUrl("tipdots"),wars=launchUrl("tipwars-arena"),daily=launchUrl("tipdaily");
 const classicKey="tipwars.v05.save",dailyKey="irish-par-three:"+day,dotsKey="tipdots.match.v1";
 const classicRaw=JSON.stringify(newCampaign("activity-regression","balanced"));
 const practice=createWeeklyRun(week.week,"practice","practice-fixture",now);
@@ -51,10 +51,11 @@ for(const name of (process.env.BROWSER==="chromium"?["chromium"]:["chromium","we
    // Desktop mode is the existing explicit alternative; native mobile on touch width.
    await p.goto(daily+(width===1024?"?layout=desktop":""));await p.locator(".daily-home").waitFor();
    await goClub();
-   for(const id of ["tipdots","tipwars","tipdaily"]){await pill(id).waitFor();const bounds=await pill(id).boundingBox();assert.ok(bounds.width>=48&&bounds.height>=48);}
+   for(const id of ["tipdots","tipdaily"]){await pill(id).waitFor();const bounds=await pill(id).boundingBox();assert.ok(bounds.width>=48&&bounds.height>=48);}
    assert.equal(await p.locator("a a").count(),0);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-   await row("tipwars").click({position:{x:12,y:18}});await p.locator("#classic-entry").waitFor();
-   await goClub();await pill("tipwars").click();await p.locator("#advance").waitFor();assert.equal(await raw(classicKey),classicRaw);
+   assert.equal(await row("tipwars").count(),0);assert.equal(await pill("tipwars-arena").count(),0);
+   await row("tipwars-arena").click({position:{x:12,y:18}});await p.locator("#arena-title").waitFor();assert.equal(p.url(),wars);
+   await p.goto(wars+"?resume=1&activity=classic&source="+encodeURIComponent(classicKey)+"#compat");await p.locator("#advance").waitFor();assert.match(p.url(),/legacy\.html/);assert.equal(new URL(p.url()).hash,"#compat");assert.equal(await raw(classicKey),classicRaw);
    await goClub();await pill("tipdots").click();await p.locator("body.playing").waitFor();assert.equal(await raw(dotsKey),dotsRaw);
    await goClub();await pill("tipdaily").click();await p.waitForURL(/\/course\/releases\/.*\/course\/play\.html/);
    await p.waitForFunction(()=>!new URL(location.href).searchParams.has("tipresume"));
@@ -65,15 +66,15 @@ for(const name of (process.env.BROWSER==="chromium"?["chromium"]:["chromium","we
    await p.locator(".daily-home").waitFor();assert.equal(await raw(dailyKey),null);
    await goClub();await put(classicKey,null);await put(weekKey,practiceRaw);
    await p.goto(wars+"?home=1");await p.locator("#classic-entry").waitFor();
-   await goClub();await pill("tipwars").click();await p.locator("#advance").waitFor();assert.equal(await raw(weekKey),practiceRaw);
+   await goClub();assert.equal(await pill("tipwars-arena").count(),0);await p.goto(wars+"?resume=1&activity=weekly-practice&source="+encodeURIComponent(weekKey));await p.locator("#advance").waitFor();assert.equal(await raw(weekKey),practiceRaw);
    await goClub();await put(weekKey,null);await put("tipwars.shared.identity.v1","a".repeat(64));
    await p.goto(wars+"?home=1");await p.locator("#weekly-entry").click();await p.locator("#weekly-official").waitFor();
    await p.locator("#weekly-official").click();await p.locator("#advance").waitFor();
-   await goClub();await pill("tipwars").waitFor();actions=[];
-   await pill("tipwars").click();await p.locator("#advance").waitFor();assert.deepEqual(actions,["resume"]);
-   await goClub();attempt=null;actions=[];await pill("tipwars").click();await p.locator("#classic-entry").waitFor();assert.deepEqual(actions,["resume"]);
-   await goClub();await pill("tipwars").waitFor({state:"hidden"});await pill("tipdots").waitFor();
-   await c.close();console.log(name,width,"all games, exact saves, normal launch, missing saves and read-only official resume passed");
+   await goClub();assert.equal(await pill("tipwars-arena").count(),0);actions=[];
+   await p.goto(wars+"?resume=1&activity=weekly-official&source=tipwars.activity.official.v1");await p.locator("#advance").waitFor();assert.deepEqual(actions,["resume"]);
+   await goClub();attempt=null;actions=[];await p.goto(wars+"?resume=1&activity=weekly-official&source=tipwars.activity.official.v1");await p.locator("#classic-entry").waitFor();assert.deepEqual(actions,["resume"]);
+   await goClub();assert.equal(await pill("tipwars-arena").count(),0);await pill("tipdots").waitFor();
+   await c.close();console.log(name,width,"Arena normal launch, legacy direct links, exact saves, missing saves and read-only official resume passed");
   }
  }finally{await b.close();}
 }

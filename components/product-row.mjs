@@ -1,5 +1,5 @@
-import {icon} from "./icons.mjs?v=0.4.0";
-import {launchUrl,descriptions} from "../config/clubhouse-registry.mjs?v=0.4.0";
+import {icon} from "./icons.mjs?v=0.6.0";
+import {launchUrl,descriptions} from "../config/clubhouse-registry.mjs?v=0.6.0";
 export function productLink(product,community=false){
  const a=document.createElement("a");a.className=community?"community-card":"product-row";
  a.href=launchUrl(product.id);a.dataset.product=product.id;
