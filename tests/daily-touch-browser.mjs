@@ -12,7 +12,15 @@ try{
   const b=await engine.launch(),c=await b.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
   try{
    await c.addInitScript(k=>localStorage.setItem(k,"1"),DISMISS_KEY);
-   const p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));await p.clock.install({time:new Date(now)});await p.goto(url);
+   // WebKit's Playwright clock.install on a fresh page fails in this runner.
+   // Use a controlled Date in WebKit and exercise background rollover; Chromium
+   // also exercises the actual scheduled timer using Playwright's clock.
+   if(name==="WebKit")await c.addInitScript(start=>{
+    const NativeDate=Date;let offset=Date.parse(start)-NativeDate.now();
+    class TestDate extends NativeDate {constructor(...args){super(...(args.length?args:[NativeDate.now()+offset]));}static now(){return NativeDate.now()+offset;}}
+    window.Date=TestDate;window.setDailyTouchTestClock=value=>{offset=value-NativeDate.now();};
+   },now);
+   const p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));if(name==="Chromium")await p.clock.install({time:new Date(now)});await p.goto(url);
    await p.locator("#daily-touch[data-state=available]").waitFor();
    const state=p.locator("#daily-touch-status");assert.match(await state.innerText(),/No activity recorded/);assert.equal(await p.locator("#daily-touch-streak").isVisible(),false);assert.equal(await p.locator("#daily-touch-week li").count(),7);
    await p.reload();await p.locator("#daily-touch[data-state=available]").waitFor();
@@ -32,7 +40,7 @@ try{
     await p.goto(url);await p.locator("#daily-touch[data-state=available]").waitFor();
     assert.equal(await p.evaluate(async path=>(await (await import(path)).createIndexedDBStore().read()).summary.totalActivities,vendor),0);
    }
-   const q=await c.newPage();await q.clock.install({time:new Date(now)});await q.goto(url);
+   const q=await c.newPage();if(name==="Chromium")await q.clock.install({time:new Date(now)});await q.goto(url);
    const seed=async page=>page.evaluate(async path=>{
     const {createEvent,createIndexedDBStore}=await import(path),store=createIndexedDBStore();
     const entries=[["tippuzzle","daily-puzzle-completed","fixture-1","2026-12-25T18:00:00.000Z"],["tipdots","hole-completed","fixture-2","2026-12-26T15:00:00.000Z"],["tip7","guided-session-completed","fixture-3","2026-12-26T16:00:00.000Z"]];
@@ -45,7 +53,7 @@ try{
    await summary.focus();await p.evaluate(()=>window.dispatchEvent(new Event("focus")));await p.waitForFunction(()=>document.getElementById("daily-touch-details").open&&document.activeElement?.tagName==="SUMMARY");
    for(const width of [320,390,1024]){await p.setViewportSize({width,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
    await p.setViewportSize({width:320,height:844});await p.addStyleTag({content:"html{font-size:200%}"});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-   const remaining=await p.evaluate(async path=>(await import(path)).nextMidnightET(Date.now())-Date.now(),vendor);await p.clock.fastForward(remaining+1000);
+   const remaining=await p.evaluate(async path=>(await import(path)).nextMidnightET(Date.now())-Date.now(),vendor);if(name==="Chromium")await p.clock.fastForward(remaining+1000);else await p.evaluate(ms=>{window.setDailyTouchTestClock(Date.now()+ms+1000);window.dispatchEvent(new Event("pageshow"));},remaining);
    await p.waitForFunction(()=>document.getElementById("daily-touch-status").textContent==="Did you touch golf today?");
    assert.equal(await p.locator("#daily-touch-current").innerText(),"2");
    await p.evaluate(async path=>{const {DATABASE_NAME,EVENT_STORE}=await import(path);await new Promise((resolve,reject)=>{const r=indexedDB.open(DATABASE_NAME);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction(EVENT_STORE,"readwrite");t.objectStore(EVENT_STORE).put({eventId:"bad"});t.oncomplete=()=>{d.close();resolve()};t.onerror=()=>reject(t.error);};});window.dispatchEvent(new Event("pageshow"));},vendor);
