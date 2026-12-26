@@ -11,7 +11,7 @@ export function dailyTouchView(snapshot){
    message:snapshot?.status==="partial"?"Some local activity records could not be read. History is incomplete.":"Local activity history is unavailable right now.",summary:null};
  }
  const s=snapshot.summary;
- return {status:"available",message:s.today.touched?"You've touched golf today.":s.totalParticipationDays?"Did you touch golf today?":"No activity recorded here yet.",summary:s};
+ return {status:"available",message:s.today.touched?"You've touched golf today.":s.totalParticipationDays?"Did you touch golf today?":"Did you touch golf today? No activity recorded here yet.",summary:s};
 }
 export function mountDailyTouch({store=createIndexedDBStore(),clock=Date.now}={}){
  const card=document.getElementById("daily-touch"),get=id=>document.getElementById("daily-touch-"+id);

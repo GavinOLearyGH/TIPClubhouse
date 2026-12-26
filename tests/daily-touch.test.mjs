@@ -6,7 +6,7 @@ const now=Date.parse("2026-12-26T18:00:00.000Z");
 const event=(productId,activityType,completionKey,completedAt)=>createEvent({productId,activityType,completionKey,completedAt},{now});
 test("empty, unavailable and partial are distinct; no false statistics",async()=>{
  const empty=dailyTouchView(await createMemoryStore().read({now}));
- assert.equal(empty.message,"No activity recorded here yet.");assert.equal(empty.summary.totalParticipationDays,0);
+ assert.equal(empty.message,"Did you touch golf today? No activity recorded here yet.");assert.equal(empty.summary.totalParticipationDays,0);
  assert.equal(empty.summary.lastSevenDays.length,7);
  const bad=dailyTouchView(await createMemoryStore([{eventId:"bad"}]).read({now}));assert.equal(bad.status,"partial");assert.equal(bad.summary,null);
  const denied=dailyTouchView(await createIndexedDBStore({getIndexedDB(){throw Error("denied")}}).read({now}));

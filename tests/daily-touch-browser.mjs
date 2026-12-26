@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {spawn} from "node:child_process";
 import {chromium,webkit} from "playwright";
+import {publishActivity} from "../vendor/tipcore-activity-1.2.0/status-v1.mjs";
 import {DISMISS_KEY} from "../components/home-screen.mjs";
 const url="http://127.0.0.1:8770/", now="2026-12-26T18:00:00.000Z";
 const server=spawn("python3",["-m","http.server","8770","--bind","127.0.0.1"],{stdio:"ignore"});
@@ -16,6 +17,21 @@ try{
    const state=p.locator("#daily-touch-status");assert.match(await state.innerText(),/No activity recorded/);assert.equal(await p.locator("#daily-touch-streak").isVisible(),false);assert.equal(await p.locator("#daily-touch-week li").count(),7);
    await p.reload();await p.locator("#daily-touch[data-state=available]").waitFor();
    assert.equal(await p.evaluate(async path=>(await (await import(path)).createIndexedDBStore().read()).summary.totalActivities,vendor),0);
+   // Test only: advertise a Resume using Activity Status, never a Daily Touch event.
+   const fixture=new Map(),fakeStore={getItem:k=>fixture.get(k)??null,setItem:(k,v)=>fixture.set(k,String(v)),removeItem:k=>fixture.delete(k)};
+   fakeStore.setItem("tipdots.match.v1",'{"fixture":"dots"}');
+   publishActivity(fakeStore,"tipdots","tipdots.match.v1",fakeStore.getItem("tipdots.match.v1"),"Saved",{resumeId:"match"});
+   await p.evaluate(records=>{for(const [k,v] of records)localStorage.setItem(k,v)},[...fixture]);
+   await p.reload();await p.locator("#daily-touch[data-state=available]").waitFor();
+   const normal=p.locator('.product-row[data-product="tipdots"]'),resume=p.locator('.resume-pill:visible');
+   await resume.waitFor();const homeHref=await normal.getAttribute("href"),resumeHref=await resume.getAttribute("href");
+   assert.equal(new URL(resumeHref).searchParams.get("resume"),"1");
+   await c.route("https://gavinolearygh.github.io/TIPDots/**",route=>route.fulfill({contentType:"text/html",body:"<title>Test product destination</title>"}));
+   for(const [selector,target] of [[normal,homeHref],[resume,resumeHref]]){
+    await Promise.all([p.waitForURL(target),selector.click()]);
+    await p.goto(url);await p.locator("#daily-touch[data-state=available]").waitFor();
+    assert.equal(await p.evaluate(async path=>(await (await import(path)).createIndexedDBStore().read()).summary.totalActivities,vendor),0);
+   }
    const q=await c.newPage();await q.clock.install({time:new Date(now)});await q.goto(url);
    const seed=async page=>page.evaluate(async path=>{
     const {createEvent,createIndexedDBStore}=await import(path),store=createIndexedDBStore();
