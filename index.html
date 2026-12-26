@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="./vendor/tipcore-0.1.3/design/tokens.css">
 <link rel="stylesheet" href="./vendor/tipcore-0.1.3/components/app-header/tip-shell-v1.1.css">
 <link rel="stylesheet" href="./vendor/tipcore-0.1.3/components/product-menu/menu.css">
-<link rel="stylesheet" href="./styles/clubhouse.css?v=0.5.0">
+<link rel="stylesheet" href="./styles/clubhouse.css?v=0.5.1">
 
 <link rel="stylesheet" href="./vendor/tipcore-0.1.4/design/focus.css">
 </head>
@@ -38,27 +38,16 @@
     </div>
     <button type="button" id="install-action" class="install-primary">Add to Home Screen</button>
   </section>
-  <section id="daily-touch" class="daily-touch" aria-labelledby="daily-touch-title">
+  <section id="daily-touch" class="daily-touch" aria-labelledby="daily-touch-title" data-state="loading">
     <div class="daily-touch__header">
-      <div>
-        <h2 id="daily-touch-title">Daily Touch</h2>
-        <p class="daily-touch__preview">Foundation preview</p>
-        <p id="daily-touch-status" class="daily-touch__status" role="status" aria-live="polite" aria-atomic="true">Checking local activity…</p>
-      </div>
+      <h2 id="daily-touch-title">Daily Touch</h2>
       <div id="daily-touch-streak" class="daily-touch__streak" hidden>
         <strong id="daily-touch-current"></strong>
-        <small>Day streak</small>
+        <small>day streak</small>
       </div>
     </div>
     <ol id="daily-touch-week" class="daily-touch__week" aria-label="Last seven days, Eastern Time" hidden></ol>
-    <details id="daily-touch-details" hidden>
-      <summary>Your activity history</summary>
-      <dl class="daily-touch__stats"><div><dt>Longest streak</dt><dd id="daily-touch-longest"></dd></div><div><dt>Participation days</dt><dd id="daily-touch-days"></dd></div></dl>
-      <p id="daily-touch-today"></p>
-      <p id="daily-touch-products"></p>
-      <p id="daily-touch-pillars"></p>
-    </details>
-    <p class="daily-touch__notice">Local to this browser or installed app. Pilot activity reporting is coming.</p>
+    <p id="daily-touch-status" class="daily-touch__status" role="status" aria-live="polite" aria-atomic="true">Checking local activity…</p>
   </section>
   <div id="products"></div>
   <footer><button type="button" class="install-help" id="install-help" hidden>Home Screen help</button><a class="website" id="website" href="https://www.theirishpar.com/">Visit TheIrishPar.com</a><p>Golf. Beyond the Course.</p></footer>
@@ -70,8 +59,9 @@
     <button type="button" id="install-close" class="install-dismiss" aria-label="Close Home Screen help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   <ol id="install-steps"></ol>
+  <p class="install-dialog__note">Daily Touch history is local to your browser or installed app. These histories are separate.</p>
   <button type="button" id="install-done" class="install-primary">Done</button>
 </dialog>
-<script type="module" src="./clubhouse.mjs?v=0.5.0"></script>
+<script type="module" src="./clubhouse.mjs?v=0.5.1"></script>
 </body>
 </html>

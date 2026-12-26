@@ -12,7 +12,7 @@ import {icon} from "../components/icons.mjs";
 const ids=["tiplinks","tipdaily","tipwars","tipdots","tippuzzle","tipstudio","tipcoach","tip7","tip9"];
 const labels=["TIPLinks","TIPDaily Springhaven","TIPWars","TIPDots","TIPPuzzle","TIPStudio","TIPCoach","TIP7","TIP9"];
 test("canonical nine products and four pillars, no mutation",()=>{
- assert.equal(VERSION,"0.5.0");assert.deepEqual(validateRegistry(clubhouseRegistry),[]);
+ assert.equal(VERSION,"0.5.1");assert.deepEqual(validateRegistry(clubhouseRegistry),[]);
  assert.deepEqual(pillars.map(p=>[p.id,p.name,p.promise]),[["golf","TIPGolf","Play the Course"],["games","TIPGames","Play the Game"],["studio","TIPStudio","Build the Bag"],["tipos","TIPTraining","Build the Player"]]);
  assert.deepEqual(pillars.map(p=>productsFor(p.id).length),[2,3,1,3]);
  assert.deepEqual(pillars.flatMap(p=>productsFor(p.id).map(x=>x.id)),ids);

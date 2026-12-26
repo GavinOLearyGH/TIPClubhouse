@@ -25,3 +25,8 @@
 
 ## 0.2.1 — Activity awareness across TIP Games
 - Retain seven launchers and layout; validate independent Resume pills for all three games, with expiry and separate normal launch.
+
+## V0.5.1 — The Daily Touch Experience
+- Replace the preview dashboard with a compact, accessible two-row indicator and weekday highlights.
+- Preserve all activity history, existing streak calculations, pilot integrations, independent storage and Resume actions.
+- Distinguish a real zero streak from unavailable or partial history; move storage explanation to Home Screen help.
