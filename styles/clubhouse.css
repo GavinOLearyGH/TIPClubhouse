@@ -73,3 +73,31 @@ footer{text-align:center;display:grid;justify-items:center;gap:2px}
 .install-dialog ol{margin:14px 0 18px;padding-inline-start:24px;display:grid;gap:10px;overflow-wrap:anywhere}
 @media(max-width:350px){.install-card{padding:10px}.install-card__intro{gap:6px;grid-template-columns:36px minmax(0,1fr) 48px}.install-card__icon{width:36px;height:36px}}
 @media(hover:hover){.install-dismiss:hover{background:var(--tip-surface-raised)}.install-primary:hover{filter:brightness(1.08)}}
+
+/* V0.5A — local, read-only participation foundation. Installation takes first-visit priority. */
+.install-card:not([hidden])+.daily-touch{display:none}
+.daily-touch{display:grid;gap:12px;min-width:0;padding:14px;border:1px solid var(--tip-border-subtle);border-radius:var(--tip-radius-lg);background:var(--tip-surface)}
+.daily-touch [hidden]{display:none}
+.daily-touch__header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.daily-touch__header>div{min-width:0;overflow-wrap:anywhere}
+.daily-touch__status{font-size:.875rem;color:var(--tip-text);margin-top:5px}
+.daily-touch__preview,.daily-touch__notice{font-size:.75rem;color:var(--tip-muted);line-height:1.4}
+.daily-touch__preview{margin-top:3px}
+.daily-touch__streak{display:grid;text-align:center;min-width:60px;flex-shrink:0;color:var(--tip-brand-deep);line-height:1.2}
+.daily-touch__streak strong{font-size:1.5rem;font-weight:800}
+.daily-touch__streak small{font-size:.75rem;color:var(--tip-muted)}
+.daily-touch__week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.daily-touch__week li{display:grid;justify-items:center;gap:5px;min-width:0}
+.daily-touch__day{font-size:.7rem;color:var(--tip-muted);overflow-wrap:anywhere}
+.daily-touch__mark{width:min(32px,100%);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--tip-surface-raised);color:var(--tip-muted);font-size:.875rem;font-weight:750}
+.daily-touch__mark.is-touched{background:var(--tip-action-primary,#073e28);color:#fff}
+.daily-touch__mark.is-today{outline:1px solid var(--tip-action-primary);outline-offset:2px}
+.daily-touch__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.daily-touch details{border-top:1px solid var(--tip-border-subtle)}
+.daily-touch summary{min-height:48px;padding:13px 0;cursor:pointer;color:var(--tip-brand-deep);font-size:.875rem;font-weight:700;overflow-wrap:anywhere}
+.daily-touch details p{font-size:.8125rem;color:var(--tip-muted);margin-bottom:6px;overflow-wrap:anywhere}
+.daily-touch__stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.daily-touch__stats div{padding:8px;border-radius:8px;background:var(--tip-surface-raised);overflow-wrap:anywhere}
+.daily-touch__stats dt{font-size:.75rem;color:var(--tip-muted)}
+.daily-touch__stats dd{margin:2px 0 0;font-weight:750;color:var(--tip-heading)}
+@media(max-width:350px){.daily-touch{padding:12px}.daily-touch__week{gap:3px}.daily-touch__header{flex-wrap:wrap}}

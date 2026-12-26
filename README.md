@@ -1,5 +1,5 @@
 # TIPClubhouse — Your Digital Golf Home
-V0.4.1 — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
+V0.5A (0.5.0) — standalone GitHub Pages preview for The Irish Par. Clubhouse connects four pillars; it is not a fifth pillar.
 
 Static HTML/CSS/ES modules. Serve locally with `python3 -m http.server 8765`. Run `npm test` for deterministic checks. Browser suite: `npm install && npx playwright install chromium && npm run test:browser`.
 
@@ -35,3 +35,6 @@ Check `vendor/tipcore-0.4.0/PIN.json` for exact bundle and protected component h
 
 ## V0.4.1 — The Home Screen Experience
 A dismissible voluntary invitation sits below the welcome heading. Its only persisted preference is `tipclubhouse.install-dismissed.v1`. A native install prompt is used when a browser supplies one; otherwise a user-initiated, device-appropriate help dialog explains the manual route. The footer help remains available after dismissal. Standalone launches hide the invitation and redundant help. No service worker, offline promise, authentication, storage migration or Activity Awareness change. Actual Home Screen installation and cross-product storage continuity must be confirmed on a physical device; installed app and browser contexts may differ.
+
+## V0.5A — Daily Touch Foundation
+Locally vendored TIPCore 0.5.0 / Daily Touch 1.0.0 (`48ca31adf43dab821e95dca7d4bcdb4b513037df`), including the matching generated Registry 2.0.0. The existing header, registry routes and Activity Awareness pins remain active and unchanged. When the Home Screen invitation is dismissed or not needed, Daily Touch shows local read-only participation, seven ET days, current/longest streak and details. Empty, partial and unavailable histories are distinguished. No producer is deployed, no events are seeded, and Clubhouse never records activity. Refresh on pageshow, focus, visibility and ET midnight. This is a foundation preview, limited to the current browser or installed app storage partition. Physical iPhone/Android standalone continuity is unverified; no cross-device or cross-context sync claimed.

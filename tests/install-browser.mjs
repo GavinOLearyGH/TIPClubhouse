@@ -26,13 +26,13 @@ try{
      const card=p.locator("#install-card"),dialog=p.locator("#install-dialog"),action=p.locator("#install-action"),dismiss=p.locator("#install-dismiss"),help=p.locator("#install-help");
      assert.ok(await card.isVisible());assert.equal(await dialog.isVisible(),false);
      assert.equal(await card.evaluate(e=>e.previousElementSibling.className),"welcome");
-     assert.equal(await card.evaluate(e=>e.nextElementSibling.id),"products");
+     assert.equal(await card.evaluate(e=>e.nextElementSibling.id),"daily-touch");assert.equal(await p.locator("#daily-touch").isVisible(),false);assert.equal(await p.locator("#daily-touch").evaluate(e=>e.nextElementSibling.id),"products");
      for(const control of [action,dismiss,help]){const box=await control.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
      await action.click();await dialog.waitFor();assert.match(await p.locator("#install-steps").innerText(),new RegExp(word,"i"));
      await p.locator("#install-done").click();await dialog.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement?.id==="install-action");
      await action.click();await dialog.waitFor();await p.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
      await p.evaluate(records=>{for(const [k,v] of records)localStorage.setItem(k,v)},[...fixture]);await p.reload();await p.locator(".resume-pill:visible").waitFor();
-     await dismiss.click();await card.waitFor({state:"hidden"});assert.equal(await p.evaluate(k=>localStorage.getItem(k),DISMISS_KEY),"1");
+     await dismiss.click();await card.waitFor({state:"hidden"});await p.locator("#daily-touch").waitFor();assert.equal(await p.evaluate(k=>localStorage.getItem(k),DISMISS_KEY),"1");
      assert.deepEqual(await p.evaluate(keys=>keys.map(k=>[k,localStorage.getItem(k)]),[...fixture.keys()]),[...fixture]);
      await p.reload();await p.locator(".product-row").last().waitFor();assert.equal(await card.isVisible(),false);assert.equal(await p.locator(".resume-pill:visible").count(),1);
      await help.click();await dialog.waitFor();await p.locator("#install-close").click();await dialog.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement?.id==="install-help");

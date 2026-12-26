@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 — V0.5A Daily Touch Foundation
+- Pin Daily Touch Contract 1.0.0 and matching registry from TIPCore 0.5.0. Add the read-only local habit card, seven-day history, streak summary and neutral unavailable state. No activity producers or other product changes.
+
 ## 0.4.1 — The Home Screen Experience
 - Optional dismissible installation card, native prompt when available, manual device guidance, and footer help. No gameplay, routing, activity or shared contract changes.
 

@@ -1,7 +1,8 @@
 import {mountProductHeader} from "./vendor/tipcore-0.4.0/components/product-menu/product-menu.mjs";
-import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=0.4.1";
+import {clubhouseRegistry,clubhouseId,ENVIRONMENT,pillars,productsFor,productById,websiteUrl,SHOW_COMMUNITY_SHORTCUTS} from "./config/clubhouse-registry.mjs?v=0.5.0";
 import {withActivity} from "./components/activity-row.mjs?v=0.4.0";
 import {productLink} from "./components/product-row.mjs?v=0.4.0";
+import {mountDailyTouch} from "./components/daily-touch.mjs?v=0.5.0";
 import {mountHomeScreen} from "./components/home-screen.mjs?v=0.4.1";
 import {icon} from "./components/icons.mjs?v=0.4.0";
 const header=mountProductHeader(document.getElementById("clubhouse-header"),{currentId:clubhouseId,homeHref:"#home",environment:ENVIRONMENT,registryData:clubhouseRegistry});
@@ -23,3 +24,5 @@ const website=document.getElementById("website");website.href=websiteUrl;website
 header.header.querySelector(".tip-app-header__identity").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();header.close();history.replaceState(null,"","#home");window.scrollTo(0,0)});
 
 mountHomeScreen();
+
+mountDailyTouch();

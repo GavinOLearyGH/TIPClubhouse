@@ -1,0 +1,26 @@
+name: Daily Touch contract and browser
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  daily-touch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPCore
+          ref: 48ca31adf43dab821e95dca7d4bcdb4b513037df
+          path: .daily-touch-test/TIPCore
+      - run: npm run check
+        working-directory: .daily-touch-test/TIPCore
+      - run: node tests/verify-daily-touch-upstream.mjs .daily-touch-test/TIPCore
+      - run: npm test
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/daily-touch-browser.mjs
